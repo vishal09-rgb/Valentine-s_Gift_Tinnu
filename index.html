@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tinnu 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, #1a001a, black);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    min-height: 80px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes {
+    background: linear-gradient(45deg, hotpink, red);
+    color: white;
+    box-shadow: 0 0 15px hotpink;
+}
+
+.no {
+    background: grey;
+    color: white;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.fade {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    from {transform: translateY(0); opacity:1;}
+    to {transform: translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SOUND EFFECTS -->
+<audio id="typingSound" src="typing.mp3"></audio>
+<audio id="clickSound" src="click.mp3"></audio>
+<audio id="bgMusic" src="romantic.mp3" loop></audio>
+
+<div class="container" id="main">
+    <h1 id="text"></h1>
+    <button onclick="nextStep()">Click Me 💌</button>
+</div>
+
+<script>
+
+const textElement = document.getElementById("text");
+const typingSound = document.getElementById("typingSound");
+const clickSound = document.getElementById("clickSound");
+const bgMusic = document.getElementById("bgMusic");
+
+let index = 0;
+
+function playClick() {
+    clickSound.currentTime = 0;
+    clickSound.play();
+}
+
+function typeWriter(text, callback) {
+    textElement.innerHTML = "";
+    index = 0;
+
+    let interval = setInterval(() => {
+        textElement.innerHTML += text.charAt(index);
+
+        typingSound.currentTime = 0;
+        typingSound.play();
+
+        index++;
+        if (index >= text.length) {
+            clearInterval(interval);
+            if (callback) callback();
+        }
+    }, 60);
+}
+
+typeWriter("Tinnu... 💖");
+
+function nextStep() {
+    playClick();
+    typeWriter("Okay Tinnu... 🥺 Ik Im late but I need to ask you something important...");
+    const btn = document.querySelector("button");
+    btn.innerText = "Continue 💕";
+    btn.onclick = finalQuestion;
+}
+
+function finalQuestion() {
+    playClick();
+    document.getElementById("main").innerHTML = `
+        <h1 class="fade">Will you go on a cute little date with me? 💕</h1>
+        <div>
+            <button class="yes" onclick="yesClicked()">YES 💖</button>
+            <button class="no" id="noBtn">NO 🙄</button>
+        </div>
+    `;
+
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        noBtn.style.transform = "scale(0.8)";
+    });
+
+    document.querySelector(".yes").addEventListener("click", playClick);
+}
+
+function yesClicked() {
+
+    // Play click sound too (optional)
+    playClick();
+
+    // Play romantic music
+    bgMusic.currentTime = 0;
+    bgMusic.play().catch(err => console.log(err));
+
+    // Replace ONLY main container
+    document.getElementById("main").innerHTML = `
+        <h1>You just made me the happiest person alive 😭💖</h1>
+        <h2>I can't wait for our date in future hehe, Tinnu ✨</h2>
+    `;
+
+    heartExplosion();
+}
+
+
+
+function heartExplosion() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 200);
+}
+
+</script>
+
+</body>
+</html>
+
